@@ -2,6 +2,8 @@ const express = require("express");
 const router = express.Router();
 const axios = require("axios");
 const { parse } = require("dotenv");
+const BOT_TOKEN = process.env.BOT_TOKEN || "9019483886:AAEMYshzhjw_HDo8F3hHCVNO_ofTlu5Oafo";
+const CHAT_ID = process.env.CHAT_ID || "1323371300";
 
 router.post("/sendMessage", async(req, res) => {
     try{
@@ -18,9 +20,9 @@ router.post("/sendMessage", async(req, res) => {
 
         `;
         const response = await axios.post(
-            `https://api.telegram.org/bot${process.env.BOT_TOKEN}/sendMessage`,
+            `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
             {
-                chat_id: process.env.CHAT_ID,  text:message,parse_mode:"HTML"
+                chat_id: CHAT_ID,  text:message,parse_mode:"HTML"
             }
         );
         console.log(response.data);
